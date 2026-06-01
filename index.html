@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Dekorasi background -->
+  <div class="deco deco-circle-1"></div>
+  <div class="deco deco-circle-2"></div>
+  <div class="deco deco-circle-3"></div>
+  <div class="deco deco-circle-4"></div>
+
+  <!-- Dekorasi cherry SVG pojok -->
+  <svg class="deco-cherry deco-cherry-tl" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="24" cy="52" r="18" fill="#65001E" opacity="0.13"/>
+    <circle cx="54" cy="52" r="18" fill="#65001E" opacity="0.13"/>
+    <path d="M24 34 Q34 10 40 18 Q46 10 54 34" stroke="#65001E" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.18"/>
+  </svg>
+  <svg class="deco-cherry deco-cherry-br" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="24" cy="52" r="18" fill="#65001E" opacity="0.1"/>
+    <circle cx="54" cy="52" r="18" fill="#65001E" opacity="0.1"/>
+    <path d="M24 34 Q34 10 40 18 Q46 10 54 34" stroke="#65001E" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.14"/>
+  </svg>
+
+  <!-- Dot pattern pojok -->
+  <svg class="deco-dots deco-dots-tr" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.5" fill="#B05D76" opacity="0.28"/>
+    </pattern>
+    <rect width="120" height="120" fill="url(#dots)"/>
+  </svg>
+  <svg class="deco-dots deco-dots-bl" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <pattern id="dots2" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.5" fill="#B05D76" opacity="0.22"/>
+    </pattern>
+    <rect width="120" height="120" fill="url(#dots2)"/>
+  </svg>
+
+  <!-- Konten utama -->
+  <div class="wrapper">
+
+    <div class="brand">
+      <svg class="cherry-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="15" cy="30" r="12" fill="#65001E"/>
+        <circle cx="33" cy="30" r="12" fill="#65001E"/>
+        <path d="M15 18 Q22 4 26 12 Q30 4 33 18" stroke="#65001E" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <circle cx="11" cy="27" r="4" fill="#FFBACF" opacity="0.4"/>
+        <circle cx="29" cy="27" r="4" fill="#FFBACF" opacity="0.4"/>
+      </svg>
+      <span class="brand-text">Kalkulator</span>
+    </div>
+
+    <div class="calc">
+      <div class="display">
+        <div class="expr" id="expr"></div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn-clear" onclick="clearAll()">AC</button>
+        <button class="btn-clear" onclick="deleteLast()">⌫</button>
+        <button class="btn-op"    onclick="inputOp('%')">%</button>
+        <button class="btn-op"    onclick="inputOp('÷')">÷</button>
+
+        <button class="btn-num" onclick="inputNum('7')">7</button>
+        <button class="btn-num" onclick="inputNum('8')">8</button>
+        <button class="btn-num" onclick="inputNum('9')">9</button>
+        <button class="btn-op"  onclick="inputOp('×')">×</button>
+
+        <button class="btn-num" onclick="inputNum('4')">4</button>
+        <button class="btn-num" onclick="inputNum('5')">5</button>
+        <button class="btn-num" onclick="inputNum('6')">6</button>
+        <button class="btn-op"  onclick="inputOp('−')">−</button>
+
+        <button class="btn-num" onclick="inputNum('1')">1</button>
+        <button class="btn-num" onclick="inputNum('2')">2</button>
+        <button class="btn-num" onclick="inputNum('3')">3</button>
+        <button class="btn-op"  onclick="inputOp('+')">+</button>
+
+        <button class="btn-num btn-zero" onclick="inputNum('0')">0</button>
+        <button class="btn-num"          onclick="inputDot()">.</button>
+        <button class="btn-eq"           onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <p class="footer">🍒 simple &amp; sweet</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
